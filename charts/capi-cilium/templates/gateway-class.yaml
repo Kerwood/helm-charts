@@ -1,0 +1,24 @@
+{{- /*
+The Cilium chart only creates its GatewayClass when the GatewayClass API exists
+at render time. This chart installs the Gateway API CRDs in the same release, so
+they don't exist yet on the first install, and Helm would also refuse a
+GatewayClass in the release before its CRD exists. A post-install hook runs
+after the release's resources are created, when the CRD is there.
+
+It only runs on install. The GatewayClass never changes, and deleting and
+recreating it on every upgrade would briefly orphan every Gateway. Hook
+resources aren't part of the release, so it is also kept on uninstall.
+*/ -}}
+{{- if and .Values.cilium.gatewayAPI.enabled (or .Values.gatewayAPI.installCRDs (.Capabilities.APIVersions.Has "gateway.networking.k8s.io/v1/GatewayClass")) }}
+apiVersion: gateway.networking.k8s.io/v1
+kind: GatewayClass
+metadata:
+  name: cilium
+  labels:
+    {{- include "capi-cilium.labels" . | nindent 4 }}
+  annotations:
+    helm.sh/hook: post-install
+spec:
+  controllerName: io.cilium/gateway-controller
+  description: The default Cilium GatewayClass
+{{- end }}

@@ -71,6 +71,9 @@ cilium:
     enabled: true           # Gateway API controller and the embedded Envoy proxy
     enableAlpn: true        # HTTP/2 over TLS, required for gRPC over TLS
     enableAppProtocol: true # Honour appProtocol (e.g. kubernetes.io/h2c) on backend Services
+    # The GatewayClass is created by this chart instead, see templates/gateway-class.yaml.
+    gatewayClass:
+      create: "false"
 
   # --- Required by Talos and this chart, no need to change ---
 

@@ -8,6 +8,7 @@ but works with plain Helm too.
 
 | Chart | Cilium | Gateway API CRDs | Kubernetes |
 |-------|--------|------------------|------------|
+| 1.0.1 | 1.20.5 | v1.6.3           | 1.33 - 1.36 |
 | 1.0.0 | 1.20.5 | v1.6.3           | 1.33 - 1.36 |
 
 ## What it installs
@@ -17,6 +18,7 @@ but works with plain Helm too.
 - A `CiliumBGPClusterConfig`, `CiliumBGPPeerConfig` and `CiliumBGPAdvertisement`, that
   announce every LoadBalancer IP to the peers in `bgp.peers`.
 - The Gateway API CRDs, standard channel. They are kept when the chart is uninstalled.
+- The `cilium` GatewayClass.
 
 ## Talos requirements
 
