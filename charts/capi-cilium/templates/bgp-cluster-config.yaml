@@ -1,0 +1,25 @@
+{{- if not .Values.bgp.peers }}
+{{- fail "bgp.peers: at least one peer is required" }}
+{{- end }}
+apiVersion: cilium.io/v2
+kind: CiliumBGPClusterConfig
+metadata:
+  name: {{ .Release.Name }}
+  labels:
+    {{- include "capi-cilium.labels" . | nindent 4 }}
+spec:
+  {{- with .Values.bgp.nodeSelector }}
+  nodeSelector:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  bgpInstances:
+    - name: {{ .Release.Name }}
+      localASN: {{ required "bgp.localASN is required" .Values.bgp.localASN | int64 }}
+      peers:
+        {{- range .Values.bgp.peers }}
+        - name: {{ required "bgp.peers: every peer needs a 'name'" .name }}
+          peerASN: {{ required "bgp.peers: every peer needs an 'asn'" .asn | int64 }}
+          peerAddress: {{ required "bgp.peers: every peer needs an 'address'" .address }}
+          peerConfigRef:
+            name: {{ $.Release.Name }}
+        {{- end }}

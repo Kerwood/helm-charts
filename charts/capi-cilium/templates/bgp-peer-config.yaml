@@ -1,0 +1,15 @@
+apiVersion: cilium.io/v2
+kind: CiliumBGPPeerConfig
+metadata:
+  name: {{ .Release.Name }}
+  labels:
+    {{- include "capi-cilium.labels" . | nindent 4 }}
+spec:
+  timers:
+    {{- toYaml .Values.bgp.timers | nindent 4 }}
+  families:
+    - afi: ipv4
+      safi: unicast
+      advertisements:
+        matchLabels:
+          {{- include "capi-cilium.advertiseLabel" . | nindent 10 }}

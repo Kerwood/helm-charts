@@ -1,0 +1,103 @@
+# capi-cilium
+
+Cilium for Talos Linux clusters, with BGP, LB-IPAM and Gateway API. It wraps the
+[Cilium chart](https://docs.cilium.io/en/v1.20/helm-reference/) with the settings
+Talos needs, and adds the BGP and LB-IPAM resources. It is made for installing with the
+[Cluster API Add-on Provider Helm](https://github.com/kubernetes-sigs/cluster-api-addon-provider-helm),
+but works with plain Helm too.
+
+| Chart | Cilium | Gateway API CRDs | Kubernetes |
+|-------|--------|------------------|------------|
+| 1.0.0 | 1.20.5 | v1.6.3           | 1.33 - 1.36 |
+
+## What it installs
+
+- Cilium, with kube-proxy replacement, native routing, the BGP control plane and Gateway API.
+- A `CiliumLoadBalancerIPPool` for each pool in `loadBalancerIPPools`.
+- A `CiliumBGPClusterConfig`, `CiliumBGPPeerConfig` and `CiliumBGPAdvertisement`, that
+  announce every LoadBalancer IP to the peers in `bgp.peers`.
+- The Gateway API CRDs, standard channel. They are kept when the chart is uninstalled.
+
+## Talos requirements
+
+The cluster must be created without Flannel and kube-proxy.
+
+```yaml
+apiVersion: v1alpha1
+kind: KubeFlannelCNIConfig
+$patch: delete
+---
+apiVersion: v1alpha1
+kind: KubeProxyConfig
+enabled: false
+```
+
+By default, only nodes with the label `bgp: enabled` run a BGP speaker. Change it with
+`bgp.nodeSelector`.
+
+## Values
+
+The values below are required. See [values.yaml](values.yaml) for the rest.
+
+```yaml
+loadBalancerIPPools:
+  - name: lb-pool
+    cidrs:
+      - 10.0.100.0/24
+
+bgp:
+  localASN: 64513
+  peers:
+    - name: router
+      address: 10.0.30.1
+      asn: 64512
+```
+
+## Install with Helm
+
+```sh
+helm repo add kerwood https://kerwood.github.io/helm-charts
+helm install cilium kerwood/capi-cilium -n kube-system -f values.yaml
+```
+
+## Install with Cluster API
+
+```yaml
+apiVersion: addons.cluster.x-k8s.io/v1alpha1
+kind: HelmChartProxy
+metadata:
+  name: cilium
+  namespace: <namespace of the Clusters>
+spec:
+  clusterSelector:
+    matchLabels:
+      cni: cilium
+  repoURL: https://kerwood.github.io/helm-charts
+  chartName: capi-cilium
+  releaseName: cilium
+  namespace: kube-system
+  version: 1.0.0
+  valuesTemplate: |
+    loadBalancerIPPools:
+      - name: lb-pool
+        cidrs:
+          - 10.0.100.0/24
+    bgp:
+      localASN: 64513
+      peers:
+        - name: router
+          address: 10.0.30.1
+          asn: 64512
+```
+
+## Updating the CRDs
+
+The CRDs are stored without their descriptions, to keep the release below the 1 MiB limit
+of the Secret Helm stores it in. Use the script to update them for a new Cilium version.
+
+```sh
+hack/update-crds.sh <cilium version> <gateway api version>
+```
+
+The Gateway API version must be the one Cilium is built against, which is the version of
+`sigs.k8s.io/gateway-api` in Cilium's `go.mod`.

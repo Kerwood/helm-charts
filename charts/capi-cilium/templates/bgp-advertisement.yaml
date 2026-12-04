@@ -1,0 +1,22 @@
+apiVersion: cilium.io/v2
+kind: CiliumBGPAdvertisement
+metadata:
+  name: {{ printf "%s-lb-ips" .Release.Name }}
+  labels:
+    {{- include "capi-cilium.labels" . | nindent 4 }}
+    {{- include "capi-cilium.advertiseLabel" . | nindent 4 }}
+spec:
+  advertisements:
+    # Every LoadBalancer IP is announced as a /32, with the node as the next hop.
+    - advertisementType: Service
+      service:
+        addresses:
+          - LoadBalancerIP
+      # A selector is required. This one matches every Service, since nothing
+      # has this label.
+      selector:
+        matchExpressions:
+          - key: somekey
+            operator: NotIn
+            values:
+              - never-used-value

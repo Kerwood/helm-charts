@@ -1,0 +1,113 @@
+######################################################
+#                  Load Balancer IPs                 #
+######################################################
+
+# Every Service of type LoadBalancer gets an IP from one of these pools.
+# The CIDRs must match what the BGP peers accept from the cluster.
+loadBalancerIPPools:
+  - name: lb-pool
+    cidrs: []
+    # - 10.0.100.0/24
+
+######################################################
+#                         BGP                        #
+######################################################
+
+bgp:
+  # The cluster's AS number.
+  localASN: null
+  # 64513
+
+  # The nodes that run a BGP speaker. Leave it empty to select every node.
+  nodeSelector:
+    matchLabels:
+      bgp: enabled
+
+  # The routers the nodes peer with.
+  peers: []
+  # - name: router
+  #   address: 10.0.30.1
+  #   asn: 64512
+
+  # Session timers, the same for every peer. The hold and keepalive timers
+  # should match the ones set on the routers. The connect retry timer is
+  # lowered from the default 120 seconds, so the sessions come back quickly
+  # after a router reboot.
+  timers:
+    connectRetryTimeSeconds: 5
+    holdTimeSeconds: 9
+    keepAliveTimeSeconds: 3
+
+######################################################
+#                     Gateway API                    #
+######################################################
+
+gatewayAPI:
+  # Installs the Gateway API CRDs (v1.6.3, standard channel) that Cilium
+  # 1.20 supports. They are kept when the chart is uninstalled, since
+  # deleting a CRD deletes every Gateway and route with it.
+  # Only used when cilium.gatewayAPI.enabled is true.
+  installCRDs: true
+
+######################################################
+#                       Cilium                       #
+######################################################
+
+# Values for the Cilium chart. Anything from the Cilium chart can be set here.
+# https://docs.cilium.io/en/v1.20/helm-reference/
+cilium:
+
+  # --- Your setup ---
+
+  # Pod-to-pod traffic is routed directly. Must match the pod subnet of the
+  # cluster, which is 10.244.0.0/16 in Talos unless it is changed.
+  ipv4NativeRoutingCIDR: 10.244.0.0/16
+
+  operator:
+    # One replica is enough with a single control plane node.
+    replicas: 1
+
+  gatewayAPI:
+    enabled: true           # Gateway API controller and the embedded Envoy proxy
+    enableAlpn: true        # HTTP/2 over TLS, required for gRPC over TLS
+    enableAppProtocol: true # Honour appProtocol (e.g. kubernetes.io/h2c) on backend Services
+
+  # --- Required by Talos and this chart, no need to change ---
+
+  # Use the per-node pod CIDRs from the Talos pod subnet.
+  # Cilium's default cluster-pool uses 10.0.0.0/8, which overlaps most networks.
+  ipam:
+    mode: kubernetes
+
+  # kube-proxy is disabled in Talos, Cilium implements Services in eBPF instead.
+  kubeProxyReplacement: true
+
+  # Without kube-proxy, Cilium can't reach the API through 10.96.0.1, since Cilium
+  # is what makes that ClusterIP work. KubePrism on localhost:7445 solves this.
+  k8sServiceHost: localhost
+  k8sServicePort: 7445
+
+  # Talos already mounts cgroup v2 at /sys/fs/cgroup.
+  cgroup:
+    autoMount:
+      enabled: false
+    hostRoot: /sys/fs/cgroup
+
+  # Default capabilities minus SYS_MODULE, since Talos doesn't allow loading kernel modules.
+  securityContext:
+    capabilities:
+      ciliumAgent: [CHOWN, KILL, NET_ADMIN, NET_RAW, IPC_LOCK, SYS_ADMIN, SYS_RESOURCE, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+      cleanCiliumState: [NET_ADMIN, SYS_ADMIN, SYS_RESOURCE]
+
+  # No VXLAN or Geneve tunnel, so no encapsulation overhead and full MTU.
+  routingMode: native
+
+  # Each node routes the other nodes' pod CIDRs through their node IP. Requires a shared L2 network.
+  autoDirectNodeRoutes: true
+
+  # Pod traffic leaving the cluster is SNAT'ed to the node IP, since nothing outside knows the pod subnet.
+  enableIPv4Masquerade: true
+
+  # The BGP speaker and the controller for the CiliumBGP* resources. LB-IPAM is on by default.
+  bgpControlPlane:
+    enabled: true

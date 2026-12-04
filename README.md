@@ -29,3 +29,9 @@ When deploying a Google Cloud PubSubSubscription with a pushConfig using Config 
 This little application is a Kubernetes Admission Controller that mutates the PubSubSubscription object and injects the `pushConfig.endpoint` value from a secret.
 
 https://github.com/Kerwood/pubsub-push-config-injecter
+
+## capi-cilium
+
+Cilium for Talos Linux clusters, with BGP, LB-IPAM and Gateway API. Made for installing with the Cluster API Add-on Provider Helm.
+
+[charts/capi-cilium](charts/capi-cilium/README.md)

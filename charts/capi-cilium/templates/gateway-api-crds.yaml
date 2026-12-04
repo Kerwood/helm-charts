@@ -1,0 +1,19 @@
+{{- /*
+The Gateway API CRDs are templates instead of being in crds/, so that they are
+upgraded together with the chart. Helm installs CRDs before everything else in
+the release, so they exist when Cilium starts. They are kept on uninstall.
+The file is downloaded by hack/update-crds.sh.
+*/ -}}
+{{- if and .Values.cilium.gatewayAPI.enabled .Values.gatewayAPI.installCRDs }}
+{{- range $path, $_ := .Files.Glob "files/gateway-api-*-standard-install.yaml" }}
+{{- range $doc := regexSplit "(?m)^---\\s*$" ($.Files.Get $path) -1 }}
+{{- $obj := fromYaml $doc }}
+{{- if and $obj $obj.kind }}
+{{- $meta := $obj.metadata }}
+{{- $_ := set $meta "annotations" (merge (dict "helm.sh/resource-policy" "keep") ($meta.annotations | default dict)) }}
+---
+{{ toYaml $obj }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- end }}

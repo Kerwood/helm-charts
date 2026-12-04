@@ -1,0 +1,17 @@
+{{- range .Values.loadBalancerIPPools }}
+{{- if not .cidrs }}
+{{- fail (printf "loadBalancerIPPools: the pool %q needs at least one CIDR in 'cidrs'" .name) }}
+{{- end }}
+---
+apiVersion: cilium.io/v2
+kind: CiliumLoadBalancerIPPool
+metadata:
+  name: {{ required "loadBalancerIPPools: every pool needs a 'name'" .name }}
+  labels:
+    {{- include "capi-cilium.labels" $ | nindent 4 }}
+spec:
+  blocks:
+    {{- range .cidrs }}
+    - cidr: {{ . }}
+    {{- end }}
+{{- end }}

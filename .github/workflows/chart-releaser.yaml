@@ -47,6 +47,12 @@ jobs:
       - name: Install Helm
         uses: azure/setup-helm@v4
 
+      # Chart releaser downloads the dependencies of each chart when packaging,
+      # and Helm only downloads from repositories it knows.
+      - name: Add Dependency Repositories
+        run: |
+          helm repo add cilium https://helm.cilium.io
+
       - name: Run chart-releaser
         uses: kerwood/chart-releaser-action@v1
         with:
