@@ -11,6 +11,24 @@ entries:
     urls:
     - https://github.com/Kerwood/helm-charts/releases/download/az-group-controller-1.0.0/az-group-controller-1.0.0.tgz
     version: 1.0.0
+  capi-cilium:
+  - apiVersion: v2
+    appVersion: 1.20.5
+    created: "2026-12-04T06:34:33.777608919Z"
+    dependencies:
+    - name: cilium
+      repository: https://helm.cilium.io
+      version: 1.20.5
+    description: Cilium for Talos Linux clusters, with BGP, LB-IPAM and Gateway API.
+      Made for installing with the Cluster API Add-on Provider Helm.
+    digest: 6a84aee8d8a945cf75eeb752615597cc35dfdec70c1dab8d7b016ee5c5da9ec9
+    home: https://github.com/kerwood/helm-charts
+    kubeVersion: '>=1.33.0-0 <1.37.0-0'
+    name: capi-cilium
+    type: application
+    urls:
+    - https://github.com/Kerwood/helm-charts/releases/download/capi-cilium-1.0.0/capi-cilium-1.0.0.tgz
+    version: 1.0.0
   gcp-iam-service-account:
   - apiVersion: v2
     created: "2025-04-23T12:32:54.484439942Z"
@@ -51,4 +69,4 @@ entries:
     urls:
     - https://github.com/Kerwood/helm-charts/releases/download/pubsub-push-config-injecter-1.0.0/pubsub-push-config-injecter-1.0.0.tgz
     version: 1.0.0
-generated: "2025-04-24T08:57:28.243822524Z"
+generated: "2026-12-04T06:34:33.777624408Z"
