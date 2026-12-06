@@ -4,10 +4,15 @@
 
 # Every Service of type LoadBalancer gets an IP from one of these pools.
 # The CIDRs must match what the BGP peers accept from the cluster.
+#
+# The first and last IP of each CIDR, like .0 and .255 of a /24, aren't
+# handed out, since some clients and tools treat them as network and
+# broadcast addresses. Set allowFirstLastIPs: true on a pool to use them.
 loadBalancerIPPools:
   - name: lb-pool
     cidrs: []
     # - 10.0.100.0/24
+    # allowFirstLastIPs: false
 
 ######################################################
 #                         BGP                        #

@@ -10,6 +10,8 @@ metadata:
   labels:
     {{- include "capi-cilium.labels" $ | nindent 4 }}
 spec:
+  # Quoted, since Yes and No are booleans in YAML 1.1.
+  allowFirstLastIPs: {{ if .allowFirstLastIPs }}"Yes"{{ else }}"No"{{ end }}
   blocks:
     {{- range .cidrs }}
     - cidr: {{ . }}
