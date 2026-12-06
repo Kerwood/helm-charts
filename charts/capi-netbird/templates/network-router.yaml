@@ -1,0 +1,13 @@
+{{- if .Values.router.enabled }}
+apiVersion: netbird.io/v1alpha1
+kind: NetworkRouter
+metadata:
+  name: router
+  labels:
+    {{- include "capi-netbird.labels" . | nindent 4 }}
+spec:
+  dnsZoneRef:
+    name: {{ required "router.dnsZone must be set when the router is enabled" .Values.router.dnsZone }}
+  workloadOverride:
+    replicas: {{ .Values.router.replicas }}
+{{- end }}

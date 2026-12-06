@@ -1,0 +1,2 @@
+# Dependencies are downloaded by "helm dependency build" and at release time.
+charts/

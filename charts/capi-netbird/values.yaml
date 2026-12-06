@@ -1,0 +1,66 @@
+######################################################
+#                       API key                      #
+######################################################
+
+# The NetBird API token, the access token of a NetBird service user. The
+# operator reads it from the Secret named in netbird-operator.netbirdAPI.
+# Set it here to have the chart create that Secret, or leave it empty and
+# create the Secret yourself, so the token isn't stored in the release.
+apiKey: ""
+
+######################################################
+#                       Router                       #
+######################################################
+
+# A NetworkRouter: routing peers in the cluster, that let NetBird peers reach
+# the Services you expose with NetworkResources.
+router:
+  enabled: false
+
+  # An existing custom DNS zone in NetBird, like "k8s.example.internal".
+  # Each NetworkResource gets the record <service>.<namespace>.<zone>, so
+  # give each cluster its own zone if they expose Services with the same name.
+  dnsZone: ""
+
+  # The number of routing peers. With more than one, the operator spreads
+  # them over the nodes and adds a PodDisruptionBudget.
+  replicas: 2
+
+######################################################
+#                  NetBird operator                  #
+######################################################
+
+# Values for the netbird-operator chart. Anything from that chart can be set here.
+# https://github.com/netbirdio/kubernetes-operator
+netbird-operator:
+
+  # --- Your setup ---
+
+  cluster:
+    # The cluster's name in NetBird. The networks and resources the operator
+    # creates are named after it, so give every cluster its own name.
+    name: kubernetes
+
+  # The NetBird management URL. Leave it empty for NetBird Cloud.
+  managementURL: ""
+
+  # --- Required by this chart, no need to change ---
+
+  # The Secret with the API key, see apiKey.
+  netbirdAPI:
+    keyFromSecret:
+      name: netbird-mgmt-api-key
+      key: NB_API_KEY
+
+  webhook:
+    # The webhook certificate comes from cert-manager, which must be installed first.
+    enableCertManager: true
+
+    # The operator adds the NetBird sidecar to new pods through a webhook, and
+    # pods can't be created while the webhook is down. It skips the system
+    # namespaces, so the cluster can still start Cilium, CoreDNS and the
+    # operator itself when the operator isn't running.
+    namespaceSelectors:
+      - key: kubernetes.io/metadata.name
+        operator: NotIn
+        values: [kube-system, kube-public, kube-node-lease, cert-manager, netbird]

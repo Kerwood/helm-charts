@@ -35,3 +35,9 @@ https://github.com/Kerwood/pubsub-push-config-injecter
 Cilium for Talos Linux clusters, with BGP, LB-IPAM and Gateway API. Made for installing with the Cluster API Add-on Provider Helm.
 
 [charts/capi-cilium](charts/capi-cilium/README.md)
+
+## capi-netbird
+
+The NetBird Kubernetes operator for Talos Linux clusters. Made for installing with the Cluster API Add-on Provider Helm.
+
+[charts/capi-netbird](charts/capi-netbird/README.md)

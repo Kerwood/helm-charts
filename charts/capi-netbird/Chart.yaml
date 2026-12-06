@@ -1,0 +1,11 @@
+apiVersion: v2
+name: capi-netbird
+description: The NetBird Kubernetes operator for Talos Linux clusters. Made for installing with the Cluster API Add-on Provider Helm.
+type: application
+version: 1.0.0
+appVersion: "0.9.0"
+home: https://github.com/kerwood/helm-charts
+dependencies:
+  - name: netbird-operator
+    version: 0.9.0
+    repository: oci://ghcr.io/netbirdio/helm-charts
