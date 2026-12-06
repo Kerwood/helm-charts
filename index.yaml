@@ -49,6 +49,22 @@ entries:
   capi-netbird:
   - apiVersion: v2
     appVersion: 0.9.0
+    created: "2026-12-06T16:32:45.660996555Z"
+    dependencies:
+    - name: netbird-operator
+      repository: oci://ghcr.io/netbirdio/helm-charts
+      version: 0.9.0
+    description: The NetBird Kubernetes operator for Talos Linux clusters. Made for
+      installing with the Cluster API Add-on Provider Helm.
+    digest: a4c4e5a881bda89e75130e9c29590502de0c4cc34cdbfbd76b2ed8c50af5b19d
+    home: https://github.com/kerwood/helm-charts
+    name: capi-netbird
+    type: application
+    urls:
+    - https://github.com/Kerwood/helm-charts/releases/download/capi-netbird-1.0.1/capi-netbird-1.0.1.tgz
+    version: 1.0.1
+  - apiVersion: v2
+    appVersion: 0.9.0
     created: "2026-12-06T16:23:15.484690947Z"
     dependencies:
     - name: netbird-operator
@@ -103,4 +119,4 @@ entries:
     urls:
     - https://github.com/Kerwood/helm-charts/releases/download/pubsub-push-config-injecter-1.0.0/pubsub-push-config-injecter-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-06T16:23:15.484706766Z"
+generated: "2026-12-06T16:32:45.661017011Z"
