@@ -8,6 +8,7 @@ but works with plain Helm too.
 
 | Chart | NetBird operator |
 |-------|------------------|
+| 1.0.1 | 0.9.0            |
 | 1.0.0 | 0.9.0            |
 
 ## What it installs
@@ -18,7 +19,6 @@ but works with plain Helm too.
 
 ## Requirements
 
-- **cert-manager**, which issues the certificate for the operator's webhooks. Install it first.
 - **A NetBird API key**, the access token of a service user. See
   [Creating a service user](https://docs.netbird.io/manage/public-api#creating-a-service-user).
 - **For the router**, a custom DNS zone in NetBird.
@@ -72,7 +72,7 @@ spec:
   chartName: capi-netbird
   releaseName: netbird-operator
   namespace: netbird
-  version: 1.0.0
+  version: 1.0.1
   options:
     wait: true
     timeout: 10m
@@ -82,5 +82,10 @@ spec:
         name: {{ .Cluster.metadata.name }}
 ```
 
-On a new cluster the install fails until cert-manager's CRDs exist, and the add-on provider
-retries it until it works.
+## Webhook certificate
+
+The operator's webhooks need a TLS certificate. The upstream chart gets it from cert-manager
+by default, but then the install fails on a new cluster until cert-manager's webhook is running,
+which also waits for the CNI. This chart lets Helm create a self-signed certificate instead,
+valid for 10 years, and keeps it on upgrades (`keepTLSSecret`). To use cert-manager, set
+`netbird-operator.webhook.enableCertManager: true`.

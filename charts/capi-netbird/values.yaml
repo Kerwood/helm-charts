@@ -52,9 +52,13 @@ netbird-operator:
       name: netbird-mgmt-api-key
       key: NB_API_KEY
 
+  # The chart creates a self-signed certificate for the operator's webhooks,
+  # valid for 10 years, and keeps it on upgrades. With cert-manager instead,
+  # the install fails on a new cluster until cert-manager's webhook runs.
+  keepTLSSecret: true
+
   webhook:
-    # The webhook certificate comes from cert-manager, which must be installed first.
-    enableCertManager: true
+    enableCertManager: false
 
     # The operator adds the NetBird sidecar to new pods through a webhook, and
     # pods can't be created while the webhook is down. It skips the system
