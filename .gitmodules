@@ -4,3 +4,6 @@
 [submodule "charts/azure-group-controller"]
 	path = charts/azure-group-controller
 	url = https://github.com/Kerwood/azure-group-controller
+[submodule "charts/netbird-proxy-operator"]
+	path = charts/netbird-proxy-operator
+	url = https://github.com/Kerwood/netbird-proxy-operator
