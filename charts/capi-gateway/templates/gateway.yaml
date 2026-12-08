@@ -1,0 +1,45 @@
+{{- if and .Values.tls.enabled (not .Values.gateway.hostname) }}
+{{- fail "gateway.hostname must be set when tls.enabled is true" }}
+{{- end }}
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: {{ .Values.gateway.name }}
+  labels:
+    {{- include "capi-gateway.labels" . | nindent 4 }}
+spec:
+  gatewayClassName: {{ .Values.gateway.className }}
+  {{- with .Values.gateway.address }}
+  addresses:
+    - type: IPAddress
+      value: {{ . }}
+  {{- end }}
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+      {{- with .Values.gateway.hostname }}
+      hostname: {{ . | quote }}
+      {{- end }}
+      allowedRoutes:
+        namespaces:
+          {{- if .Values.tls.enabled }}
+          # Only the redirect to HTTPS. A route from another namespace would
+          # serve its hostname over HTTP, since it is more specific.
+          from: Same
+          {{- else }}
+          from: All
+          {{- end }}
+    {{- if .Values.tls.enabled }}
+    - name: https
+      protocol: HTTPS
+      port: 443
+      hostname: {{ .Values.gateway.hostname | quote }}
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: {{ include "capi-gateway.tlsSecret" . }}
+      allowedRoutes:
+        namespaces:
+          from: All
+    {{- end }}

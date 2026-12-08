@@ -1,0 +1,44 @@
+######################################################
+#                       Gateway                      #
+######################################################
+
+gateway:
+  name: default
+
+  # The GatewayClass, the one Cilium's Gateway API support creates.
+  className: cilium
+
+  # The address of the Gateway's LoadBalancer Service, like 10.0.100.1. Empty
+  # takes any address from the cluster's pools. A fixed address needs a pool
+  # that has it, see loadBalancerIPPools in the capi-cilium chart.
+  address: ""
+
+  # The hostname the Gateway serves, like "*.apps.example.com". Routes
+  # attach with hostnames under it. Empty serves any hostname, over HTTP only.
+  hostname: ""
+
+######################################################
+#                         TLS                        #
+######################################################
+
+# HTTPS on port 443, with a certificate for the hostname from Let's Encrypt,
+# using a DNS-01 challenge with Cloudflare. Port 80 then only redirects to
+# HTTPS. The names don't need to resolve publicly: Let's Encrypt only checks a
+# TXT record in the domain's public DNS. Needs cert-manager.
+tls:
+  enabled: false
+
+  # The ACME server. Use the staging server while testing, since Let's Encrypt
+  # issues the same certificate at most 5 times a week:
+  # https://acme-staging-v02.api.letsencrypt.org/directory
+  server: https://acme-v02.api.letsencrypt.org/directory
+
+  # An email for the ACME account. Optional.
+  email: ""
+
+  # The Secret with a Cloudflare API token, in the release's namespace. The
+  # token needs Zone > DNS > Edit and Zone > Zone > Read, for the domain only.
+  cloudflare:
+    apiTokenSecret:
+      name: cloudflare-api-token
+      key: api-token

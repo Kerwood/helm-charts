@@ -1,0 +1,36 @@
+{{- if .Values.tls.enabled }}
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: {{ include "capi-gateway.issuer" . }}
+  labels:
+    {{- include "capi-gateway.labels" . | nindent 4 }}
+spec:
+  acme:
+    server: {{ .Values.tls.server }}
+    {{- with .Values.tls.email }}
+    email: {{ . }}
+    {{- end }}
+    privateKeySecretRef:
+      name: {{ include "capi-gateway.issuer" . }}-account
+    solvers:
+      - dns01:
+          cloudflare:
+            apiTokenSecretRef:
+              name: {{ .Values.tls.cloudflare.apiTokenSecret.name }}
+              key: {{ .Values.tls.cloudflare.apiTokenSecret.key }}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ .Values.gateway.name }}
+  labels:
+    {{- include "capi-gateway.labels" . | nindent 4 }}
+spec:
+  secretName: {{ include "capi-gateway.tlsSecret" . }}
+  dnsNames:
+    - {{ .Values.gateway.hostname | quote }}
+  issuerRef:
+    kind: Issuer
+    name: {{ include "capi-gateway.issuer" . }}
+{{- end }}

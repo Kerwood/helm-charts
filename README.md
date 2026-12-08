@@ -36,6 +36,12 @@ Cilium for Talos Linux clusters, with BGP, LB-IPAM and Gateway API. Made for ins
 
 [charts/capi-cilium](charts/capi-cilium/README.md)
 
+## capi-gateway
+
+A shared Gateway API Gateway with a Let's Encrypt wildcard certificate, for clusters made with the capi-cilium chart. Made for installing with the Cluster API Add-on Provider Helm.
+
+[charts/capi-gateway](charts/capi-gateway/README.md)
+
 ## capi-netbird
 
 The NetBird Kubernetes operator for Talos Linux clusters. Made for installing with the Cluster API Add-on Provider Helm.
