@@ -6,9 +6,7 @@ with a hostname under the Gateway's. It is made for installing with the
 [Cluster API Add-on Provider Helm](https://github.com/kubernetes-sigs/cluster-api-addon-provider-helm),
 but works with plain Helm too.
 
-| Chart | Gateway API |
-|-------|-------------|
-| 1.0.0 | 1.6.3       |
+Made for the Gateway API 1.6, which `capi-cilium` installs.
 
 ## What it installs
 

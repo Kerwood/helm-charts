@@ -2,7 +2,7 @@ apiVersion: v2
 name: capi-gateway
 description: A shared Gateway API Gateway with a Let's Encrypt wildcard certificate, for clusters made with the capi-cilium chart. Made for installing with the Cluster API Add-on Provider Helm.
 type: application
-version: 1.0.0
-# The Gateway API version the Gateway uses, from capi-cilium.
-appVersion: "1.6.3"
+version: 1.0.1
+# The chart installs no software of its own, so its version is the chart's.
+appVersion: "1.0.1"
 home: https://github.com/kerwood/helm-charts
