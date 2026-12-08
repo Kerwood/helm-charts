@@ -2,9 +2,11 @@ apiVersion: v2
 name: capi-cilium
 description: Cilium for Talos Linux clusters, with BGP, LB-IPAM and Gateway API. Made for installing with the Cluster API Add-on Provider Helm.
 type: application
-version: 1.0.2
+version: 1.0.3
 appVersion: "1.20.5"
-kubeVersion: ">=1.33.0-0 <1.37.0-0"
+# Cilium 1.20 officially supports Kubernetes 1.33 to 1.36. 1.37 is allowed,
+# but not officially supported by Cilium.
+kubeVersion: ">=1.33.0-0 <1.38.0-0"
 home: https://github.com/kerwood/helm-charts
 dependencies:
   - name: cilium

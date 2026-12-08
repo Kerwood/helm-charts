@@ -8,9 +8,13 @@ but works with plain Helm too.
 
 | Chart | Cilium | Gateway API CRDs | Kubernetes |
 |-------|--------|------------------|------------|
+| 1.0.3 | 1.20.5 | v1.6.3           | 1.33 - 1.37¹ |
 | 1.0.2 | 1.20.5 | v1.6.3           | 1.33 - 1.36 |
 | 1.0.1 | 1.20.5 | v1.6.3           | 1.33 - 1.36 |
 | 1.0.0 | 1.20.5 | v1.6.3           | 1.33 - 1.36 |
+
+¹ Cilium 1.20 officially supports Kubernetes 1.33 to 1.36. The chart also installs on 1.37, but
+that combination isn't officially supported by Cilium.
 
 ## What it installs
 
