@@ -65,6 +65,24 @@ gatewayAPI:
   installCRDs: true
 
 ######################################################
+#                      Hubble UI                     #
+######################################################
+
+# An HTTPRoute for the Hubble UI on an existing Gateway, like the one the
+# capi-gateway chart makes. Needs cilium.hubble.relay.enabled and
+# cilium.hubble.ui.enabled. It is only created once the Gateway API CRDs
+# exist, so turning it on with the first install of a cluster creates it on
+# the next upgrade.
+hubbleUI:
+  httpRoute:
+    enabled: false
+    # Like hubble.example.com. It must be under the Gateway's hostname.
+    hostname: ""
+    gateway:
+      name: default
+      namespace: gateway
+
+######################################################
 #                       Cilium                       #
 ######################################################
 

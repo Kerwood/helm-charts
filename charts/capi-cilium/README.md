@@ -24,6 +24,9 @@ that combination isn't officially supported by Cilium.
   A pool can also hand out `ranges` of IPs, given by `start` and `stop`, and be kept for some
   Services with a `serviceSelector`, which can match `io.kubernetes.service.name` and
   `io.kubernetes.service.namespace` besides the Service's labels.
+- With `hubbleUI.httpRoute.enabled`, an `HTTPRoute` for the Hubble UI on an existing Gateway, like
+  the one from `capi-gateway`. It needs `cilium.hubble.relay.enabled` and `cilium.hubble.ui.enabled`,
+  and is only created once the Gateway API CRDs exist, so from the first upgrade on a new cluster.
 - A `CiliumBGPClusterConfig`, `CiliumBGPPeerConfig` and `CiliumBGPAdvertisement`, that
   announce every LoadBalancer IP to the peers in `bgp.peers`.
 - The Gateway API CRDs, standard channel. They are kept when the chart is uninstalled.

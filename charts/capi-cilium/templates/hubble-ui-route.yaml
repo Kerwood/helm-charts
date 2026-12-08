@@ -1,0 +1,25 @@
+{{- /*
+The Hubble UI on an existing Gateway. Only once the HTTPRoute API exists: the
+Gateway API CRDs come with this release, and Helm refuses an HTTPRoute in it
+before they do.
+*/ -}}
+{{- $r := .Values.hubbleUI.httpRoute }}
+{{- if and $r.enabled .Values.cilium.hubble.ui.enabled (.Capabilities.APIVersions.Has "gateway.networking.k8s.io/v1/HTTPRoute") }}
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: hubble-ui
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "capi-cilium.labels" . | nindent 4 }}
+spec:
+  parentRefs:
+    - name: {{ $r.gateway.name }}
+      namespace: {{ $r.gateway.namespace }}
+  hostnames:
+    - {{ required "hubbleUI.httpRoute.hostname must be set when the route is enabled" $r.hostname | quote }}
+  rules:
+    - backendRefs:
+        - name: hubble-ui
+          port: 80
+{{- end }}
