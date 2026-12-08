@@ -144,6 +144,18 @@ entries:
     version: 1.0.0
   netbird-proxy-operator:
   - apiVersion: v2
+    appVersion: 0.1.2
+    created: "2026-12-08T15:47:52.077319834Z"
+    description: Exposes Kubernetes LoadBalancer Services through the NetBird reverse
+      proxy, with SSO and access restrictions.
+    digest: 30ccbfab3226e261b48f5b92436660aa1ed77d7fb13bfa61201ec74fdffefeb5
+    home: https://github.com/kerwood/netbird-proxy-operator
+    name: netbird-proxy-operator
+    type: application
+    urls:
+    - https://github.com/Kerwood/helm-charts/releases/download/netbird-proxy-operator-0.1.2/netbird-proxy-operator-0.1.2.tgz
+    version: 0.1.2
+  - apiVersion: v2
     appVersion: 0.1.1
     created: "2026-12-07T20:01:18.24726902Z"
     description: Exposes Kubernetes LoadBalancer Services through the NetBird reverse
@@ -178,4 +190,4 @@ entries:
     urls:
     - https://github.com/Kerwood/helm-charts/releases/download/pubsub-push-config-injecter-1.0.0/pubsub-push-config-injecter-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-08T08:32:53.800853818Z"
+generated: "2026-12-08T15:47:52.077337811Z"
