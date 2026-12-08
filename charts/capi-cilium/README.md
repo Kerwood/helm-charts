@@ -21,6 +21,9 @@ that combination isn't officially supported by Cilium.
 - Cilium, with kube-proxy replacement, native routing, the BGP control plane and Gateway API.
 - A `CiliumLoadBalancerIPPool` for each pool in `loadBalancerIPPools`. The first and last IP of
   each CIDR, like .0 and .255, aren't handed out unless the pool sets `allowFirstLastIPs: true`.
+  A pool can also hand out `ranges` of IPs, given by `start` and `stop`, and be kept for some
+  Services with a `serviceSelector`, which can match `io.kubernetes.service.name` and
+  `io.kubernetes.service.namespace` besides the Service's labels.
 - A `CiliumBGPClusterConfig`, `CiliumBGPPeerConfig` and `CiliumBGPAdvertisement`, that
   announce every LoadBalancer IP to the peers in `bgp.peers`.
 - The Gateway API CRDs, standard channel. They are kept when the chart is uninstalled.

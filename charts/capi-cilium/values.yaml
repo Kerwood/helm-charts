@@ -8,11 +8,21 @@
 # The first and last IP of each CIDR, like .0 and .255 of a /24, aren't
 # handed out, since some clients and tools treat them as network and
 # broadcast addresses. Set allowFirstLastIPs: true on a pool to use them.
+#
+# A pool can also hand out ranges, given by their first and last IP, and be
+# kept for some Services with a serviceSelector. Besides a Service's labels,
+# it can match io.kubernetes.service.name and io.kubernetes.service.namespace.
 loadBalancerIPPools:
   - name: lb-pool
     cidrs: []
     # - 10.0.100.0/24
     # allowFirstLastIPs: false
+    # ranges:
+    #   - start: 10.0.100.2
+    #     stop: 10.0.100.254
+    # serviceSelector:
+    #   matchLabels:
+    #     io.kubernetes.service.namespace: gateway
 
 ######################################################
 #                         BGP                        #

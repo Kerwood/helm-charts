@@ -1,6 +1,6 @@
 {{- range .Values.loadBalancerIPPools }}
-{{- if not .cidrs }}
-{{- fail (printf "loadBalancerIPPools: the pool %q needs at least one CIDR in 'cidrs'" .name) }}
+{{- if not (or .cidrs .ranges) }}
+{{- fail (printf "loadBalancerIPPools: the pool %q needs at least one CIDR in 'cidrs' or range in 'ranges'" .name) }}
 {{- end }}
 ---
 apiVersion: cilium.io/v2
@@ -16,4 +16,12 @@ spec:
     {{- range .cidrs }}
     - cidr: {{ . }}
     {{- end }}
+    {{- range .ranges }}
+    - start: {{ required "loadBalancerIPPools: every range needs a 'start'" .start }}
+      stop: {{ required "loadBalancerIPPools: every range needs a 'stop'" .stop }}
+    {{- end }}
+  {{- with .serviceSelector }}
+  serviceSelector:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
 {{- end }}
