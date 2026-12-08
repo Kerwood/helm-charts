@@ -14,6 +14,23 @@ entries:
   capi-cilium:
   - apiVersion: v2
     appVersion: 1.20.5
+    created: "2026-12-08T19:32:53.076133004Z"
+    dependencies:
+    - name: cilium
+      repository: https://helm.cilium.io
+      version: 1.20.5
+    description: Cilium for Talos Linux clusters, with BGP, LB-IPAM and Gateway API.
+      Made for installing with the Cluster API Add-on Provider Helm.
+    digest: 00bc3ec727f17ba6e482237aab66fc6a932f9585130b6bbed3068c68718b3c37
+    home: https://github.com/kerwood/helm-charts
+    kubeVersion: '>=1.33.0-0 <1.38.0-0'
+    name: capi-cilium
+    type: application
+    urls:
+    - https://github.com/Kerwood/helm-charts/releases/download/capi-cilium-1.0.5/capi-cilium-1.0.5.tgz
+    version: 1.0.5
+  - apiVersion: v2
+    appVersion: 1.20.5
     created: "2026-12-08T17:17:05.358837648Z"
     dependencies:
     - name: cilium
@@ -247,4 +264,4 @@ entries:
     urls:
     - https://github.com/Kerwood/helm-charts/releases/download/pubsub-push-config-injecter-1.0.0/pubsub-push-config-injecter-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-08T18:06:59.878026945Z"
+generated: "2026-12-08T19:32:53.076176956Z"
