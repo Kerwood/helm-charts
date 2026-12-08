@@ -99,6 +99,19 @@ entries:
     version: 1.0.0
   capi-gateway:
   - apiVersion: v2
+    appVersion: 1.0.2
+    created: "2026-12-08T18:06:59.878000526Z"
+    description: A shared Gateway API Gateway with a Let's Encrypt wildcard certificate,
+      for clusters made with the capi-cilium chart. Made for installing with the Cluster
+      API Add-on Provider Helm.
+    digest: a30c7cc1886ac1c2b5dbbeca15d7732a0123c439699f4703085204c8d6939c80
+    home: https://github.com/kerwood/helm-charts
+    name: capi-gateway
+    type: application
+    urls:
+    - https://github.com/Kerwood/helm-charts/releases/download/capi-gateway-1.0.2/capi-gateway-1.0.2.tgz
+    version: 1.0.2
+  - apiVersion: v2
     appVersion: 1.0.1
     created: "2026-12-08T17:46:31.060829143Z"
     description: A shared Gateway API Gateway with a Let's Encrypt wildcard certificate,
@@ -234,4 +247,4 @@ entries:
     urls:
     - https://github.com/Kerwood/helm-charts/releases/download/pubsub-push-config-injecter-1.0.0/pubsub-push-config-injecter-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-08T17:46:31.060841271Z"
+generated: "2026-12-08T18:06:59.878026945Z"
