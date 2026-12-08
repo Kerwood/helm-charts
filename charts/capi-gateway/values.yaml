@@ -36,6 +36,12 @@ tls:
   # An email for the ACME account. Optional.
   email: ""
 
+  # Before the Issuer and Certificate are created, a Job waits until
+  # cert-manager's API answers, with cert-manager's own check tool. Its
+  # version should be near the installed cert-manager's.
+  certManagerCheck:
+    image: quay.io/jetstack/cert-manager-startupapicheck:v1.21.3
+
   # The Secret with a Cloudflare API token, in the release's namespace. The
   # token needs Zone > DNS > Edit and Zone > Zone > Read, for the domain only.
   cloudflare:

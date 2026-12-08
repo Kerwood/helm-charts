@@ -15,7 +15,9 @@ Made for the Gateway API 1.6, which `capi-cilium` installs.
   - an HTTPS listener on port 443, with the certificate below;
   - an `HTTPRoute` that redirects everything on port 80 to HTTPS;
   - a cert-manager `Issuer` for Let's Encrypt, using a DNS-01 challenge with Cloudflare;
-  - a `Certificate` for `gateway.hostname`, like `*.apps.example.com`.
+  - a `Certificate` for `gateway.hostname`, like `*.apps.example.com`;
+  - a Job, run by Helm before the rest, that waits until cert-manager's API answers, so the
+    chart can be installed together with cert-manager.
 
 With TLS, routes from other namespaces attach to the HTTPS listener only, so their hostnames
 can't be reached over plain HTTP.
