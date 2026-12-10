@@ -1,0 +1,50 @@
+# The cluster's service account issuer host, like oidc.mycluster.example.com.
+# It must match the API server's --service-account-issuer, which is
+# https://<hostname>, since workload identity federation fetches
+# https://<hostname>/.well-known/openid-configuration and the keys it names.
+# Required when netbird is enabled.
+hostname: ""
+
+######################################################
+#                       NetBird                      #
+######################################################
+
+# Publishes the hostname through the NetBird reverse proxy, without login, so
+# cloud providers can fetch the keys. Needs the netbird-proxy-operator chart,
+# a NetBird proxy domain that serves the hostname, and
+# k8s-jwks-proxy.service.type LoadBalancer, since the operator exposes
+# LoadBalancer Services.
+netbird:
+  enabled: false
+
+######################################################
+#                   k8s-jwks-proxy                   #
+######################################################
+
+# The values of the k8s-jwks-proxy chart, which does the work. It reads the
+# discovery document and keys from the API server with its own service
+# account, so the API server needs no anonymous access. See
+# https://github.com/gawsoftpl/k8s-apiserver-oidc-reverse-proxy
+k8s-jwks-proxy:
+  fullnameOverride: oidc-discovery
+
+  service:
+    # LoadBalancer with netbird enabled.
+    type: ClusterIP
+    port: 8080
+
+  # An HTTPRoute for the discovery paths on an existing Gateway, like the one
+  # from the capi-gateway chart, for clients on the cluster's own network.
+  # Set hostnames to the hostname.
+  httpRoute:
+    enabled: false
+    gatewayName: default
+    gatewayNamespace: gateway
+    hostnames: []
+
+  resources:
+    requests:
+      cpu: 5m
+      memory: 16Mi
+    limits:
+      memory: 64Mi

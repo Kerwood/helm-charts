@@ -52,6 +52,7 @@ jobs:
       - name: Add Dependency Repositories
         run: |
           helm repo add cilium https://helm.cilium.io
+          helm repo add k8s-jwks-proxy https://gawsoftpl.github.io/k8s-apiserver-oidc-reverse-proxy
 
       - name: Run chart-releaser
         uses: kerwood/chart-releaser-action@v1

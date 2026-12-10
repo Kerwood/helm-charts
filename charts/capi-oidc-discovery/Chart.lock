@@ -1,0 +1,6 @@
+dependencies:
+- name: k8s-jwks-proxy
+  repository: https://gawsoftpl.github.io/k8s-apiserver-oidc-reverse-proxy
+  version: 1.1.4
+digest: sha256:66dac2b8ef10ed32799f7aa8cdddd2f9a5233bd155778648c115e1830c1da18c
+generated: "2026-12-10T18:46:15.972428414+01:00"

@@ -1,0 +1,28 @@
+{{- /*
+The hostname on the NetBird reverse proxy, without login, sent to the
+k8s-jwks-proxy Service. Without the operator's ProxyService API the install
+fails, and is retried until the operator is there.
+*/ -}}
+{{- if .Values.netbird.enabled }}
+{{- $proxy := index .Values "k8s-jwks-proxy" }}
+{{- if ne $proxy.service.type "LoadBalancer" }}
+{{- fail "netbird.enabled needs k8s-jwks-proxy.service.type LoadBalancer" }}
+{{- end }}
+apiVersion: netbird.kerwood.dk/v1alpha1
+kind: ProxyService
+metadata:
+  name: {{ .Release.Name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "capi-oidc-discovery.labels" . | nindent 4 }}
+spec:
+  serviceRef:
+    name: {{ $proxy.fullnameOverride }}
+    port: {{ $proxy.service.port }}
+  domain: {{ required "hostname must be set, like oidc.mycluster.example.com" .Values.hostname | quote }}
+  protocol: http
+  # Public: cloud providers fetch the keys without logging in. The proxy only
+  # answers the two discovery paths.
+  sso:
+    enabled: false
+{{- end }}
