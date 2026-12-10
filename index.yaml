@@ -187,6 +187,25 @@ entries:
     urls:
     - https://github.com/Kerwood/helm-charts/releases/download/capi-netbird-1.0.0/capi-netbird-1.0.0.tgz
     version: 1.0.0
+  capi-oidc-discovery:
+  - apiVersion: v2
+    appVersion: 1.1.4
+    created: "2026-12-10T17:53:26.304555917Z"
+    dependencies:
+    - name: k8s-jwks-proxy
+      repository: https://gawsoftpl.github.io/k8s-apiserver-oidc-reverse-proxy
+      version: 1.1.4
+    description: Publishes a cluster's service account issuer discovery document and
+      signing keys, for workload identity federation, with the k8s-jwks-proxy chart.
+      Made for installing with the Cluster API Add-on Provider Helm, in clusters made
+      with the capi-cilium and capi-gateway charts.
+    digest: 95b8aa8994d71075494a544e8569456f9780fd3c5cc024c401cc98fb02ac7c03
+    home: https://github.com/kerwood/helm-charts
+    name: capi-oidc-discovery
+    type: application
+    urls:
+    - https://github.com/Kerwood/helm-charts/releases/download/capi-oidc-discovery-1.0.0/capi-oidc-discovery-1.0.0.tgz
+    version: 1.0.0
   gcp-iam-service-account:
   - apiVersion: v2
     created: "2025-04-23T12:32:54.484439942Z"
@@ -264,4 +283,4 @@ entries:
     urls:
     - https://github.com/Kerwood/helm-charts/releases/download/pubsub-push-config-injecter-1.0.0/pubsub-push-config-injecter-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-08T19:32:53.076176956Z"
+generated: "2026-12-10T17:53:26.30458946Z"
