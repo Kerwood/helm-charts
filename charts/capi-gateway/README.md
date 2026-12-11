@@ -14,7 +14,8 @@ Made for the Gateway API 1.6, which `capi-cilium` installs.
 - With `tls.enabled`:
   - an HTTPS listener on port 443, with the certificate below;
   - an `HTTPRoute` that redirects everything on port 80 to HTTPS;
-  - a cert-manager `Issuer` for Let's Encrypt, using a DNS-01 challenge with Cloudflare;
+  - a cert-manager `Issuer` for Let's Encrypt, using a DNS-01 challenge with any DNS provider
+    cert-manager supports, `tls.dns01`;
   - a `Certificate` for `gateway.hostname`, like `*.apps.example.com`;
   - a Job, run by Helm before the rest, that waits until cert-manager's API answers, so the
     chart can be installed together with cert-manager.
@@ -47,8 +48,9 @@ can't be reached over plain HTTP.
 
 - **For TLS:**
   - cert-manager.
-  - A Secret with a Cloudflare API token in the release's namespace. The token needs
-    **Zone > DNS > Edit** and **Zone > Zone > Read**, for the domain only.
+  - The DNS provider's credentials, in a Secret in the release's namespace that `tls.dns01`
+    refers to. For Cloudflare, an API token with **Zone > DNS > Edit** and **Zone > Zone > Read**,
+    for the domain only.
   - If the hostname only resolves inside your network, run cert-manager with
     `--dns01-recursive-nameservers-only` and `--dns01-recursive-nameservers=1.1.1.1:53`.
     Otherwise its check of the challenge's TXT record asks your own DNS, which doesn't have it.
@@ -66,15 +68,22 @@ tls:
   enabled: true
   # Let's Encrypt issues the same certificate at most 5 times a week, so test with staging:
   # server: https://acme-staging-v02.api.letsencrypt.org/directory
-  cloudflare:
-    apiTokenSecret:
-      name: cloudflare-api-token
-      key: api-token
+
+  # The DNS-01 solver, as cert-manager's Issuer takes it, see
+  # https://cert-manager.io/docs/configuration/acme/dns01/
+  dns01:
+    cloudflare:
+      apiTokenSecretRef:
+        name: acme-dns01
+        key: api-token
 ```
+
+Without `tls.dns01`, the chart uses Cloudflare with the Secret in `tls.cloudflare.apiTokenSecret`,
+as before 1.1.0.
 
 ```sh
 kubectl create namespace gateway
-kubectl -n gateway create secret generic cloudflare-api-token --from-literal=api-token=<token>
+kubectl -n gateway create secret generic acme-dns01 --from-literal=api-token=<token>
 helm install gateway capi-gateway -n gateway -f values.yaml
 ```
 

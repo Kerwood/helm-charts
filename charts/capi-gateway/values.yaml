@@ -42,8 +42,24 @@ tls:
   certManagerCheck:
     image: quay.io/jetstack/cert-manager-startupapicheck:v1.21.3
 
-  # The Secret with a Cloudflare API token, in the release's namespace. The
-  # token needs Zone > DNS > Edit and Zone > Zone > Read, for the domain only.
+  # The DNS-01 solver, as cert-manager's Issuer takes it, for any DNS provider
+  # cert-manager supports: cloudflare, route53, azureDNS, cloudDNS,
+  # digitalocean, rfc2136, acmeDNS, akamai or a webhook. Secrets it refers to
+  # must be in the release's namespace. See
+  # https://cert-manager.io/docs/configuration/acme/dns01/
+  #
+  #   dns01:
+  #     route53:
+  #       region: eu-west-1
+  #       accessKeyIDSecretRef: {name: acme-dns01, key: access-key-id}
+  #       secretAccessKeySecretRef: {name: acme-dns01, key: secret-access-key}
+  #
+  # Empty uses Cloudflare with the Secret below, as before 1.1.0.
+  dns01: {}
+
+  # Only without dns01: the Secret with a Cloudflare API token, in the
+  # release's namespace. The token needs Zone > DNS > Edit and Zone > Zone >
+  # Read, for the domain only.
   cloudflare:
     apiTokenSecret:
       name: cloudflare-api-token

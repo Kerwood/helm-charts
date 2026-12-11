@@ -15,10 +15,14 @@ spec:
       name: {{ include "capi-gateway.issuer" . }}-account
     solvers:
       - dns01:
+          {{- with .Values.tls.dns01 }}
+          {{- toYaml . | nindent 10 }}
+          {{- else }}
           cloudflare:
             apiTokenSecretRef:
               name: {{ .Values.tls.cloudflare.apiTokenSecret.name }}
               key: {{ .Values.tls.cloudflare.apiTokenSecret.key }}
+          {{- end }}
 ---
 apiVersion: cert-manager.io/v1
 kind: Certificate
