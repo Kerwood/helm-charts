@@ -21,10 +21,12 @@ strip() {
 # The Cilium CRDs used by the templates. They are in crds/, so Helm creates
 # them before the templates. The Cilium operator keeps them up to date after
 # that, like all its other CRDs.
-for crd in ciliumloadbalancerippools ciliumbgpclusterconfigs ciliumbgppeerconfigs ciliumbgpadvertisements; do
-  curl -sSfL -o "$CHART_DIR/crds/$crd.yaml" \
-    "https://raw.githubusercontent.com/cilium/cilium/v$CILIUM_VERSION/pkg/k8s/apis/cilium.io/client/crds/v2/$crd.yaml"
-  strip "$CHART_DIR/crds/$crd.yaml"
+for crd in v2/ciliumloadbalancerippools v2/ciliumbgpclusterconfigs v2/ciliumbgppeerconfigs \
+  v2/ciliumbgpadvertisements v2alpha1/ciliuml2announcementpolicies; do
+  file="$CHART_DIR/crds/$(basename "$crd").yaml"
+  curl -sSfL -o "$file" \
+    "https://raw.githubusercontent.com/cilium/cilium/v$CILIUM_VERSION/pkg/k8s/apis/cilium.io/client/crds/$crd.yaml"
+  strip "$file"
 done
 
 # The Gateway API CRDs, standard channel.
