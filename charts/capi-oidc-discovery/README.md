@@ -25,6 +25,11 @@ hostname: oidc.mycluster.example.com
 # A public, login-free service on the NetBird reverse proxy.
 netbird:
   enabled: true
+  # Optional: who may connect. Allow the countries your cloud provider
+  # fetches the keys from.
+  accessRestrictions:
+    crowdsec: enforce
+    allowedCountries: [DK, IE, US]
 
 k8s-jwks-proxy:
   service:

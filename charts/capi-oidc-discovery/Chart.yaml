@@ -2,7 +2,7 @@ apiVersion: v2
 name: capi-oidc-discovery
 description: Publishes a cluster's service account issuer discovery document and signing keys, for workload identity federation, with the k8s-jwks-proxy chart. Made for installing with the Cluster API Add-on Provider Helm, in clusters made with the capi-cilium and capi-gateway charts.
 type: application
-version: 1.0.0
+version: 1.1.0
 # The version of k8s-jwks-proxy, which does the work.
 appVersion: "1.1.4"
 home: https://github.com/kerwood/helm-charts

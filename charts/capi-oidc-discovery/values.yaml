@@ -17,6 +17,12 @@ hostname: ""
 netbird:
   enabled: false
 
+  # Who may connect, as the ProxyService's accessRestrictions: crowdsec (off,
+  # observe or enforce, if the proxy supports it), allowedCountries and
+  # blockedCountries (ISO codes like DK), allowedCidrs and blockedCidrs.
+  # Allow the countries the cloud providers fetch the keys from.
+  accessRestrictions: {}
+
 ######################################################
 #                   k8s-jwks-proxy                   #
 ######################################################

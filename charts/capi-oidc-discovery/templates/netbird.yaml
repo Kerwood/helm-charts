@@ -25,4 +25,8 @@ spec:
   # answers the two discovery paths.
   sso:
     enabled: false
+  {{- with .Values.netbird.accessRestrictions }}
+  accessRestrictions:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
 {{- end }}
