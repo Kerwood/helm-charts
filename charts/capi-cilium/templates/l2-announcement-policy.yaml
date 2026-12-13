@@ -1,0 +1,24 @@
+{{- if not (has .Values.announce (list "bgp" "l2")) }}
+{{- fail (printf "announce: %q must be bgp or l2" .Values.announce) }}
+{{- end }}
+{{- if eq .Values.announce "l2" }}
+{{- if not .Values.cilium.l2announcements.enabled }}
+{{- fail "announce: l2 needs cilium.l2announcements.enabled: true" }}
+{{- end }}
+# A node answers ARP for each LoadBalancer IP on these interfaces. Cilium
+# picks one node per IP with a lease, and moves the IP when that node goes.
+apiVersion: cilium.io/v2alpha1
+kind: CiliumL2AnnouncementPolicy
+metadata:
+  name: {{ .Release.Name }}
+  labels:
+    {{- include "capi-cilium.labels" . | nindent 4 }}
+spec:
+  loadBalancerIPs: true
+  interfaces:
+    {{- toYaml (required "l2.interfaces: at least one interface is required" .Values.l2.interfaces) | nindent 4 }}
+  {{- with .Values.l2.nodeSelector }}
+  nodeSelector:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+{{- end }}

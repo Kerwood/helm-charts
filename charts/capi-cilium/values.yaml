@@ -3,7 +3,9 @@
 ######################################################
 
 # Every Service of type LoadBalancer gets an IP from one of these pools.
-# The CIDRs must match what the BGP peers accept from the cluster.
+# With BGP, the CIDRs must match what the BGP peers accept from the cluster.
+# With L2, they must be in the subnet the nodes' network shares with the
+# router.
 #
 # The first and last IP of each CIDR, like .0 and .255 of a /24, aren't
 # handed out, since some clients and tools treat them as network and
@@ -25,9 +27,30 @@ loadBalancerIPPools:
     #     io.kubernetes.service.namespace: gateway
 
 ######################################################
+#                  Announcing the IPs                #
+######################################################
+
+# How the LoadBalancer IPs are made reachable:
+#   bgp  the nodes announce them to routers over BGP, see bgp below.
+#   l2   a node answers ARP for each IP on the local network, like a VIP, so
+#        no BGP router is needed. Set cilium.l2announcements.enabled to true,
+#        see l2 below.
+announce: bgp
+
+# Only with announce: l2.
+l2:
+  # The node interfaces to answer ARP on, as regular expressions.
+  interfaces:
+    - ^eth[0-9]+
+
+  # The nodes that may answer. Leave it empty to select every node.
+  nodeSelector: {}
+
+######################################################
 #                         BGP                        #
 ######################################################
 
+# Only with announce: bgp.
 bgp:
   # The cluster's AS number.
   localASN: null
@@ -145,5 +168,10 @@ cilium:
   enableIPv4Masquerade: true
 
   # The BGP speaker and the controller for the CiliumBGP* resources. LB-IPAM is on by default.
+  # Off with announce: l2.
   bgpControlPlane:
     enabled: true
+
+  # Answering ARP for LoadBalancer IPs. On with announce: l2.
+  l2announcements:
+    enabled: false

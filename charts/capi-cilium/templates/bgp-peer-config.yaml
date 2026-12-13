@@ -1,3 +1,4 @@
+{{- if eq .Values.announce "bgp" }}
 apiVersion: cilium.io/v2
 kind: CiliumBGPPeerConfig
 metadata:
@@ -13,3 +14,4 @@ spec:
       advertisements:
         matchLabels:
           {{- include "capi-cilium.advertiseLabel" . | nindent 10 }}
+{{- end }}

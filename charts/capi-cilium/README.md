@@ -1,13 +1,14 @@
 # capi-cilium
 
-Cilium for Talos Linux clusters, with BGP, LB-IPAM and Gateway API. It wraps the
-[Cilium chart](https://docs.cilium.io/en/v1.20/helm-reference/) with the settings
-Talos needs, and adds the BGP and LB-IPAM resources. It is made for installing with the
+Cilium for Talos Linux clusters, with LB-IPAM announced over BGP or L2, and Gateway API. It
+wraps the [Cilium chart](https://docs.cilium.io/en/v1.20/helm-reference/) with the settings
+Talos needs, and adds the BGP or L2 and LB-IPAM resources. It is made for installing with the
 [Cluster API Add-on Provider Helm](https://github.com/kubernetes-sigs/cluster-api-addon-provider-helm),
 but works with plain Helm too.
 
 | Chart | Cilium | Gateway API CRDs | Kubernetes |
 |-------|--------|------------------|------------|
+| 1.1.0 | 1.20.5 | v1.6.3           | 1.33 - 1.37¹ |
 | 1.0.3 | 1.20.5 | v1.6.3           | 1.33 - 1.37¹ |
 | 1.0.2 | 1.20.5 | v1.6.3           | 1.33 - 1.36 |
 | 1.0.1 | 1.20.5 | v1.6.3           | 1.33 - 1.36 |
@@ -27,8 +28,12 @@ that combination isn't officially supported by Cilium.
 - With `hubbleUI.httpRoute.enabled`, an `HTTPRoute` for the Hubble UI on an existing Gateway, like
   the one from `capi-gateway`. It needs `cilium.hubble.relay.enabled` and `cilium.hubble.ui.enabled`,
   and is only created once the Gateway API CRDs exist, so from the first upgrade on a new cluster.
-- A `CiliumBGPClusterConfig`, `CiliumBGPPeerConfig` and `CiliumBGPAdvertisement`, that
-  announce every LoadBalancer IP to the peers in `bgp.peers`.
+- With `announce: bgp`, the default, a `CiliumBGPClusterConfig`, `CiliumBGPPeerConfig` and
+  `CiliumBGPAdvertisement`, that announce every LoadBalancer IP to the peers in `bgp.peers`.
+- With `announce: l2`, a `CiliumL2AnnouncementPolicy` instead: a node answers ARP for each
+  LoadBalancer IP on the interfaces in `l2.interfaces`, so no BGP router is needed. The pools
+  must then be in the subnet the nodes share with the router. It needs
+  `cilium.l2announcements.enabled: true`, and `cilium.bgpControlPlane.enabled: false` is fitting.
 - The Gateway API CRDs, standard channel. They are kept when the chart is uninstalled.
 - The `cilium` GatewayClass.
 
@@ -48,6 +53,28 @@ enabled: false
 
 By default, only nodes with the label `bgp: enabled` run a BGP speaker. Change it with
 `bgp.nodeSelector`.
+
+## L2 instead of BGP
+
+Without a BGP router, a node answers ARP for each LoadBalancer IP, like a VIP, and another node
+takes over when it goes. The LoadBalancer IPs must be in the nodes' own subnet, like the other half
+of it:
+
+```yaml
+announce: l2
+l2:
+  interfaces:
+    - ^eth0$
+loadBalancerIPPools:
+  - name: lb-pool
+    cidrs:
+      - 10.0.30.128/25
+cilium:
+  l2announcements:
+    enabled: true
+  bgpControlPlane:
+    enabled: false
+```
 
 ## Values
 

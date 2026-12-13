@@ -1,3 +1,4 @@
+{{- if eq .Values.announce "bgp" }}
 {{- if not .Values.bgp.peers }}
 {{- fail "bgp.peers: at least one peer is required" }}
 {{- end }}
@@ -23,3 +24,4 @@ spec:
           peerConfigRef:
             name: {{ $.Release.Name }}
         {{- end }}
+{{- end }}
