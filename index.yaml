@@ -271,6 +271,19 @@ entries:
     urls:
     - https://github.com/Kerwood/helm-charts/releases/download/capi-oidc-discovery-1.0.0/capi-oidc-discovery-1.0.0.tgz
     version: 1.0.0
+  forge:
+  - apiVersion: v2
+    appVersion: 0.1.0
+    created: "2026-12-14T20:40:32.920690608Z"
+    description: A web console for creating Talos Kubernetes clusters on Proxmox with
+      Cluster API. Runs in the Cluster API management cluster.
+    digest: d8d6abf3743d05718a6128393fef5ad920230c22a5ac14ad831b6de09164d198
+    home: https://github.com/kerwood/forge
+    name: forge
+    type: application
+    urls:
+    - https://github.com/Kerwood/helm-charts/releases/download/forge-0.1.0/forge-0.1.0.tgz
+    version: 0.1.0
   gcp-iam-service-account:
   - apiVersion: v2
     created: "2025-04-23T12:32:54.484439942Z"
@@ -348,4 +361,4 @@ entries:
     urls:
     - https://github.com/Kerwood/helm-charts/releases/download/pubsub-push-config-injecter-1.0.0/pubsub-push-config-injecter-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-13T19:32:12.685997782Z"
+generated: "2026-12-14T20:40:32.920739056Z"
