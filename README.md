@@ -47,3 +47,9 @@ A shared Gateway API Gateway with a Let's Encrypt wildcard certificate, for clus
 The NetBird Kubernetes operator for Talos Linux clusters. Made for installing with the Cluster API Add-on Provider Helm.
 
 [charts/capi-netbird](charts/capi-netbird/README.md)
+
+## Forge
+
+A web console for creating Talos Kubernetes clusters on Proxmox with Cluster API. Runs in the Cluster API management cluster.
+
+https://github.com/Kerwood/forge

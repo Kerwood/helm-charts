@@ -7,3 +7,6 @@
 [submodule "charts/netbird-proxy-operator"]
 	path = charts/netbird-proxy-operator
 	url = https://github.com/Kerwood/netbird-proxy-operator
+[submodule "charts/forge"]
+	path = charts/forge
+	url = https://github.com/Kerwood/forge
